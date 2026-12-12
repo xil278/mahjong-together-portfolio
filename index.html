@@ -397,7 +397,11 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 .pt .tile{width:70px;height:88px;font-size:42px;margin-bottom:14px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .pt:hover .tile{transform:translateY(-8px) rotate(-4deg)}
 .pt b{font-family:var(--serif);font-size:26px;color:var(--g8)}
-.pt span:not(.tile){font-size:14.5px;color:var(--muted)}
+.pt .d{font-size:14.5px;color:var(--muted)}
+.pt .thumb{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:14px;padding:6px;box-shadow:0 8px 20px rgba(29,66,48,.08);transition:transform .25s,box-shadow .25s}
+.pt .thumb:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(29,66,48,.16)}
+.pt .more{margin-top:10px;border:0;background:none;color:var(--g6);font-weight:600;font-size:13.5px;padding:4px 8px;border-radius:999px}
+.pt .more:hover{background:var(--g1)}
 @media(max-width:700px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ptiles::before{display:none}}
 .banner{margin-top:24px;background:var(--g8);color:var(--cream);border-radius:var(--r);padding:20px 28px;font-family:var(--serif);font-size:23px}
 .banner b{color:var(--gold2);font-weight:500}
@@ -416,10 +420,10 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
     <p class="lead">Stay at the edge as long as you need; step closer when you're ready. <a href="https://mahjongtogether.vercel.app/" target="_blank" rel="noopener" style="white-space:nowrap">Try it ↗</a></p>
     <div class="built rv"><span class="tile green">✦</span><div><b>How we built it.</b> Our team designed the flow, the screens and the user tests. We used Claude as a coding assistant to turn those designs into a working web app we could test in class.</div></div>
     <div class="ptiles">
-      <div class="pt rv"><span class="tile green">學</span><b>Learn</b><span>Short rule lessons</span></div>
-      <div class="pt rv"><span class="tile green">看</span><b>Observe</b><span>Watch real games</span></div>
-      <div class="pt rv"><span class="tile green">問</span><b>Discuss</b><span>Ask in table chat</span></div>
-      <div class="pt rv"><span class="tile red">打</span><b>Participate</b><span>Play your first hand</span></div>
+      <div class="pt rv"><span class="tile green">學</span><b>Learn</b><span class="d">Short rule lessons</span><img class="zoom-me thumb" src="assets/t-learn.webp" alt="Lesson screen: Draw, Discard, Win" loading="lazy"><button class="more" data-w="2">How we designed it ↓</button></div>
+      <div class="pt rv"><span class="tile green">看</span><b>Observe</b><span class="d">Watch real games</span><img class="zoom-me thumb" src="assets/t-observe.webp" alt="Spectator view of a live game" loading="lazy"><button class="more" data-w="4">How we designed it ↓</button></div>
+      <div class="pt rv"><span class="tile green">問</span><b>Discuss</b><span class="d">Ask in table chat</span><img class="zoom-me thumb" src="assets/t-discuss.webp" alt="Table chat with one-tap replies" loading="lazy"><button class="more" data-w="5">How we designed it ↓</button></div>
+      <div class="pt rv"><span class="tile red">打</span><b>Participate</b><span class="d">Play your first hand</span><img class="zoom-me thumb" src="assets/t-participate.webp" alt="Game screen: choose 3 tiles to exchange" loading="lazy"><button class="more" data-w="7">How we designed it ↓</button></div>
     </div>
   </div>
 </section>
@@ -838,6 +842,7 @@ wl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showW(+b
 document.getElementById('wprev').addEventListener('click',()=>showW(wcur-1));
 document.getElementById('wnext').addEventListener('click',()=>showW(wcur+1));
 showW(0);
+document.querySelectorAll('.pt .more').forEach(b=>b.addEventListener('click',()=>{showW(+b.dataset.w);document.getElementById('design').scrollIntoView({behavior:reduce?'auto':'smooth'})}));
 
 // evolution tabs
 const evo=[
