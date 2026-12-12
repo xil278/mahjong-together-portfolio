@@ -161,7 +161,7 @@ img.zoom-me{cursor:zoom-in}
 <style>
 .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 @media(max-width:860px){.split{grid-template-columns:1fr}}
-.barriers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.barriers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:22px}
 .barriers .card{padding:18px}
 .barriers .n{font-family:var(--serif);font-size:36px;color:var(--gold);line-height:1}
 .barriers h3{font-size:22px;margin:4px 0}
@@ -202,7 +202,7 @@ img.zoom-me{cursor:zoom-in}
 blockquote{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.35;color:var(--g8);border-left:3px solid var(--red);padding:14px 22px;background:var(--paper);border-radius:0 var(--r) var(--r) 0;margin:26px 0}
 blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:13px;color:var(--muted);margin-top:6px}
 /* flip cards */
-.flips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:22px}
 .flip{perspective:1000px;height:250px;background:none;border:0;padding:0;text-align:left}
 .flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
 .flip.on .in{transform:rotateY(180deg)}
@@ -268,7 +268,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 <!-- PROCESS / EVOLUTION -->
 <style>
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 20px}
-.tab{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;color:var(--muted);transition:all .25s}
+.tab{flex:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;color:var(--muted);transition:all .25s}
 .tab .s{color:var(--gold);margin-right:6px}
 .tab.on{background:var(--g8);color:var(--cream);border-color:var(--g8)}
 .tab:not(.on):hover{border-color:var(--g6);color:var(--g8)}
@@ -293,32 +293,29 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 
 <!-- V1 -->
 <style>
-.v1{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin-top:24px}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.feat .card{padding:18px}
-.feat h3{font-size:22px;margin:8px 0 2px}
-.feat .ic{display:inline-flex;width:34px;height:42px;align-items:center;justify-content:center;background:linear-gradient(#fffdf6,#efe7d2);border-radius:6px;box-shadow:0 3px 0 var(--g6);color:var(--g6);font-weight:700;font-size:17px}
-.feat p{font-size:14.5px;color:var(--muted)}
-.v1 .pics{display:grid;grid-template-columns:.8fr 1fr;gap:14px;align-items:end}
-.v1 .pics img{border-radius:12px;border:1px solid var(--line)}
-@media(max-width:860px){.v1,.feat{grid-template-columns:1fr}}
+.v1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.v1 ul{list-style:none;margin-top:18px}
+.v1 li{padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.v1 li b{font-family:var(--serif);font-size:20px;color:var(--g8);margin-right:6px}
+.v1 .pics{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:14px;align-items:end}
+.v1 .pics img{border-radius:12px;border:1px solid var(--line);width:100%}
+@media(max-width:860px){.v1{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="v1">
-  <div class="wrap">
-    <div class="eyebrow">Prototype V1 · AI Mahjong Coach</div>
-    <h2>A coach for the physical table.</h2>
-    <p class="lead">Our first hypothesis: clear rule help during play would let newcomers join with confidence.</p>
-    <div class="v1">
-      <div class="feat">
-        <div class="card rv"><span class="ic">①</span><h3>Step-by-step setup</h3><p>A group check after every step.</p></div>
-        <div class="card rv"><span class="ic">④</span><h3>Four regional styles</h3><p>Sichuan, HK, Riichi, American. Every rule cited.</p></div>
-        <div class="card rv"><span class="ic">⇄</span><h3>Public vs. private help</h3><p>Shared Table + My Private Coach.</p></div>
-        <div class="card rv"><span class="ic">?</span><h3>Honest when unsure</h3><p>Says so instead of guessing.</p></div>
-      </div>
-      <div class="pics rv zoom">
-        <img class="zoom-me" src="assets/v1-phone.webp" alt="V1 phone screen showing the current stage with help and ready buttons" style="background:#0d0d0d;padding:8px">
-        <img class="zoom-me" src="assets/v1-coach.webp" alt="V1 private coach panel answering a rule question">
-      </div>
+  <div class="wrap v1">
+    <div>
+      <div class="eyebrow">Prototype V1 · AI Mahjong Coach</div>
+      <h2>A coach for the physical table.</h2>
+      <p class="lead">Our first hypothesis: clear rule help during play would let newcomers join with confidence.</p>
+      <ul>
+        <li class="rv"><b>Setup, step by step.</b> A group check after every step.</li>
+        <li class="rv"><b>Four regional styles.</b> Every rule tied to a source.</li>
+        <li class="rv"><b>Public or private help.</b> Ask the table, or ask privately.</li>
+      </ul>
+    </div>
+    <div class="pics rv zoom">
+      <img class="zoom-me" src="assets/v1-phone.webp" alt="V1 phone screen showing the current stage with help and ready buttons" style="background:#0d0d0d;padding:8px">
+      <img class="zoom-me" src="assets/v1-coach.webp" alt="V1 private coach panel answering a rule question">
     </div>
   </div>
 </section>
@@ -326,9 +323,9 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 <!-- EVAL 1 BEFORE/AFTER -->
 <style>
 .ba{position:relative;margin-top:30px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
-.ba-view{position:relative;overflow:hidden;border-radius:var(--r);min-height:300px}
+.ba-view{position:relative;overflow:hidden;border-radius:var(--r);min-height:340px}
 .ba-panel{position:absolute;inset:0;padding:34px;border-radius:var(--r);transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .7s;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-.ba-panel h3{font-size:36px;margin:6px 0 14px}
+.ba-panel h3{font-size:clamp(26px,3vw,36px);margin:6px 0 14px}
 .ba-panel ul{list-style:none}
 .ba-panel li{font-size:17px;padding:8px 0;border-top:1px solid var(--line)}
 .ba-before{background:var(--paper);border:1px solid var(--line)}
@@ -419,64 +416,40 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 
 <!-- DESIGN DETAILS -->
 <style>
-.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
-.dcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
-.dcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(29,66,48,.12)}
-.dcard .im{background:#f7f5ef;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--line)}
-.dcard .im img{width:100%;height:100%;object-fit:contain}
-.dcard .tx{padding:16px 18px 18px}
-.dcard .n{font-family:var(--serif);color:var(--gold);font-size:18px}
-.dcard h3{font-size:22px;margin:2px 0 4px}
-.dcard p{font-size:14.5px;color:var(--muted)}
-.dcard.wide{grid-column:span 2}
-.dcard.wide .im{aspect-ratio:auto;height:260px;background:var(--g8)}
-.lsn-img{transition:opacity .35s}
-.dots{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.dots button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted)}
-.dots button.on{background:var(--g8);color:var(--cream);border-color:var(--g8)}
-@media(max-width:960px){.dgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.dgrid{grid-template-columns:1fr}.dcard.wide{grid-column:auto}}
+.walk{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;margin-top:30px;align-items:start}
+.wlist{display:flex;flex-direction:column;gap:6px}
+.wlist button{flex:none;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;border-left:3px solid var(--line);padding:9px 14px;font-size:15px;color:var(--muted);transition:all .25s}
+.wlist button span{font-family:var(--serif);color:var(--gold);font-size:18px;width:22px}
+.wlist button:hover{color:var(--g8)}
+.wlist button.on{border-left-color:var(--g6);color:var(--g8);font-weight:600;background:var(--paper)}
+.wstage{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.wimg{background:#f7f5ef;border-bottom:1px solid var(--line);height:clamp(240px,34vw,400px);display:flex;align-items:center;justify-content:center;padding:18px}
+.wimg img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 8px 24px rgba(29,66,48,.12)}
+.wimg .quad{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;height:100%}
+.wimg .quad img{width:100%;height:100%;object-fit:cover;object-position:left center;box-shadow:none;border:1px solid var(--line)}
+.wtxt{padding:24px 28px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.wtxt h3{grid-column:1/-1;font-size:30px}
+.wtxt .k{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--gold);margin-bottom:4px}
+.wtxt p{font-size:16px}
+.wnav{display:flex;justify-content:space-between;padding:0 28px 24px}
+.wnav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;color:var(--g8)}
+.wnav button:hover{border-color:var(--g6)}
+.wnav .cnt{align-self:center;font-size:13px;color:var(--muted)}
+@media(max-width:860px){.walk{grid-template-columns:minmax(0,1fr)}.wlist{flex-direction:row;overflow-x:auto}.wlist button{border-left:0;border-bottom:3px solid var(--line);white-space:nowrap}.wlist button.on{border-bottom-color:var(--g6)}.wtxt{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="alt" id="design">
   <div class="wrap">
     <div class="eyebrow">Prototype V2 · Design details</div>
-    <h2>Designing each step to lower the pressure.</h2>
-    <p class="lead">Screens from the live prototype. Click any image to enlarge.</p>
-    <div class="dgrid">
-      <div class="dcard rv"><div class="im"><img class="zoom-me" src="assets/d-profile.webp" alt="Create Your Profile screen with a name field and emoji avatars"></div><div class="tx"><div class="n">01</div><h3>Choose how others see you</h3><p>Just a name and an emoji avatar. Low effort, low exposure.</p></div></div>
-      <div class="dcard rv"><div class="im"><img class="zoom-me" src="assets/d-classroom.webp" alt="Join Your Classroom screen with a Classroom Teaching Game notice"></div><div class="tx"><div class="n">02</div><h3>Classmates, not strangers</h3><p>Join with a class code. Players are told spectators can see all hands but can never play or interrupt.</p></div></div>
-      <div class="dcard rv"><div class="im"><img class="zoom-me" src="assets/d-check.webp" alt="Optional quick check asking which hand follows four sets and a pair"></div><div class="tx"><div class="n">03</div><h3>An optional quick check</h3><p>Spot the valid hand before watching. It's optional, so it never blocks you.</p></div></div>
-      <div class="dcard wide rv"><div class="im"><img class="zoom-me lsn-img" id="lsnImg" src="assets/d-lesson1.webp" alt="Lesson 1: Three Suits"></div><div class="tx"><div class="n">04</div><h3>Learn in four short lessons</h3><p>Visual lessons on a green table, with a progress bar and “Skip to the game” at any time.</p><div class="dots" id="lsnDots"></div></div></div>
-      <div class="dcard rv"><div class="im"><img class="zoom-me" src="assets/observe.webp" alt="Spectator view of a live game with move list and live discussion"></div><div class="tx"><div class="n">05</div><h3>Ask about any move</h3><p>Follow a player, click a move to ask about it, and open the full guide with ?.</p></div></div>
-      <div class="dcard rv"><div class="im"><img class="zoom-me" src="assets/discuss.webp" alt="Table chat with one-tap replies"></div><div class="tx"><div class="n">06</div><h3>One-tap reactions</h3><p>Replies like “Can You Explain?” make speaking up easy.</p></div></div>
-      <div class="dcard rv"><div class="im"><img class="zoom-me" src="assets/matching.webp" alt="Finding Your Table matching screen"></div><div class="tx"><div class="n">07</div><h3>Never wait alone</h3><p>Open seats fill with simulated players after a countdown.</p></div></div>
-      <div class="dcard rv"><div class="im"><img class="zoom-me" src="assets/lobby.webp" alt="Lobby with ready check and four-lesson basics"></div><div class="tx"><div class="n">08</div><h3>Ready when you are</h3><p>A ready check plus optional basics before the first hand.</p></div></div>
-
-<!-- THEORY -->
-<style>
-.theory{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;margin-top:16px}
-.tc{background:var(--paper);border-radius:var(--r);padding:18px 22px;border:1px solid var(--line);margin-bottom:14px;transition:transform .25s}
-.tc:hover{transform:translateX(6px)}
-.tc .t{font-size:14px;font-weight:700;color:#24563a}
-.tc .t span{font-weight:400;color:var(--muted)}
-.tc p{font-size:15.5px;margin-top:4px}
-.tc .ap{font-size:15px;color:var(--gold);font-weight:600;margin-top:4px}
-.tc.red{border-left:4px solid var(--red)}.tc.red .t{color:var(--red)}
-.rings{animation:spin 60s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:860px){.theory{grid-template-columns:1fr}}
-</style>
-<section class="alt" id="theory">
-  <div class="wrap">
-    <div class="eyebrow">Designing for social participation</div>
-    <h2>Learning is a social process.</h2>
-    <div class="theory">
-      <div class="rv zoom"><img src="assets/lpp-rings.webp" alt="Concentric rings from periphery to centre: Observe, Ask questions, Help others, Play"></div>
+    <h2>How we designed each step.</h2>
+    <p class="lead">Walk through the live prototype one screen at a time.</p>
+    <div class="walk rv">
+      <div class="wlist" id="wlist"></div>
       <div>
-        <div class="tc rv"><div class="t">Legitimate Peripheral Participation <span>· Bryant, Forte &amp; Bruckman 2005</span></div><p>Newcomers grow through low-risk, peripheral participation.</p><div class="ap">→ watch · ask · help · play, at your own pace.</div></div>
-        <div class="tc rv"><div class="t">Computer-Supported Collaborative Learning <span>· Stahl et al. 2022</span></div><p>Knowledge is built through discussion and joint problem-solving.</p><div class="ap">→ spectator Q&amp;A turns confusion into shared learning.</div></div>
-        <div class="tc rv"><div class="t">Social Translucence <span>· Erickson &amp; Kellogg 2000</span></div><p>Making others' actions visible supports social processes.</p><div class="ap">→ spectators see all four hands, so questions have a shared reference.</div></div>
-        <div class="tc red rv"><div class="t">Continued participation <span>· Joyce &amp; Kraut 2006</span></div><p><span style="font-family:var(--serif);font-size:38px;color:var(--red)"><span data-count="44">0</span>% → <span data-count="56">0</span>%</span><br>Newcomers posted again more often when their first post got a reply.</p><div class="ap">→ replies matter; silence may push newcomers away.</div></div>
+        <div class="wstage">
+          <div class="wimg fade" id="wimg"></div>
+          <div class="wtxt fade" id="wtxt"></div>
+          <div class="wnav"><button id="wprev">← Back</button><span class="cnt" id="wcnt"></span><button id="wnext">Next →</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -665,14 +638,32 @@ document.addEventListener('click',e=>{const im=e.target.closest('img.zoom-me');i
 lb.addEventListener('click',()=>lb.classList.remove('on'));
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 
-// lesson slider
-const lsn=[['Three Suits','assets/d-lesson1.webp'],['Draw, Discard, Win','assets/d-lesson2.webp'],['Ding Que','assets/d-lesson3.webp'],['Spectator view','assets/d-lesson4.webp']];
-const ld=document.getElementById('lsnDots'),li=document.getElementById('lsnImg');
-ld.innerHTML=lsn.map((l,i)=>`<button data-i="${i}">${i+1} · ${l[0]}</button>`).join('');
-let lcur=0,lauto=!reduce;
-const showL=i=>{lcur=i;ld.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));li.style.opacity=0;setTimeout(()=>{li.src=lsn[i][1];li.alt='Lesson '+(i+1)+': '+lsn[i][0];li.style.opacity=1},200)};
-ld.addEventListener('click',e=>{const b=e.target.closest('button');if(b){lauto=false;showL(+b.dataset.i)}});
-showL(0);setInterval(()=>{if(lauto)showL((lcur+1)%lsn.length)},3500);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+// design walkthrough
+const W=[
+ {t:'Your profile',img:'assets/d-profile.webp',alt:'Create Your Profile with a name field and emoji avatars',what:'Pick a name and an emoji avatar before you watch or play. It takes seconds.',why:'Joining feels lighter when you choose how others see you.'},
+ {t:'Classroom code',img:'assets/d-classroom.webp',alt:'Join Your Classroom with the Classroom Teaching Game notice',what:'Join with your class code. Players are told spectators can see all four hands but can never play or interrupt.',why:'Learning among classmates feels safer than among strangers, and players know exactly what spectators can do.'},
+ {t:'Four short lessons',quad:['assets/d-lesson1.webp','assets/d-lesson2.webp','assets/d-lesson3.webp','assets/d-lesson4.webp'],alt:'Four lessons: Three Suits; Draw, Discard, Win; Ding Que; the spectator view',what:'Three Suits; Draw, Discard, Win; Ding Que; and how the spectator view works. You can skip to the game anytime.',why:'59% of survey respondents wanted to preview explanations before joining in.'},
+ {t:'Optional quick check',img:'assets/d-check.webp',alt:'Quick check: which hand follows four sets and a pair?',what:'One question: which hand follows four sets and a pair?',why:'A private way to test yourself. It is optional, so it never blocks watching.'},
+ {t:'Watching a game',img:'assets/observe.webp',alt:'Spectator view of a live game',what:'Follow a player, see every hand, and click any move to ask about it.',why:'Watching becomes a real way to take part, not just waiting on the side.'},
+ {t:'Table chat',img:'assets/discuss.webp',alt:'Table chat with one-tap replies',what:'One-tap replies like “Can You Explain?” and “Nice Move!”, plus a box for rule questions.',why:'48% worried about slowing the game down. Quick replies make speaking up cheap.'},
+ {t:'Finding a table',img:'assets/matching.webp',alt:'Finding Your Table matching screen',what:'Waits for classmates; open seats fill with simulated players after a countdown.',why:'No one is left waiting alone for a full table.'},
+ {t:'The lobby',img:'assets/lobby.webp',alt:'Lobby with a ready check and four-lesson basics',what:'A ready check for all four players, plus optional basics to review.',why:'Everyone starts together, and reviewing stays a choice.'}
+];
+const wl=document.getElementById('wlist'),wi=document.getElementById('wimg'),wt=document.getElementById('wtxt'),wc=document.getElementById('wcnt');
+wl.innerHTML=W.map((w,i)=>`<button data-i="${i}"><span>${i+1}</span>${esc(w.t)}</button>`).join('');
+let wcur=0;
+const showW=i=>{wcur=(i+W.length)%W.length;const w=W[wcur];
+  wl.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===wcur));
+  wi.innerHTML=w.quad?`<div class="quad">${w.quad.map((q,k)=>`<img class="zoom-me" src="${q}" alt="Lesson ${k+1}">`).join('')}</div>`:`<img class="zoom-me" src="${w.img}" alt="${esc(w.alt)}">`;
+  wt.innerHTML=`<h3>${esc(w.t)}</h3><div><div class="k">WHAT IT IS</div><p>${esc(w.what)}</p></div><div><div class="k">WHY WE DESIGNED IT</div><p>${esc(w.why)}</p></div>`;
+  wc.textContent=(wcur+1)+' / '+W.length;
+  [wi,wt].forEach(el=>{el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade')});
+};
+wl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showW(+b.dataset.i)});
+document.getElementById('wprev').addEventListener('click',()=>showW(wcur-1));
+document.getElementById('wnext').addEventListener('click',()=>showW(wcur+1));
+showW(0);
 
 // evolution tabs
 const evo=[
@@ -681,7 +672,6 @@ const evo=[
  {s:'03',arrow:'Participation',name:'Mahjong Together',stage:'Prototype V2 · Week 10',pts:['Beginner tutorials','Spectator learning & peer Q&A','Hands-on digital gameplay','Web prototype built with Claude'],img:'assets/home.webp',alt:'Mahjong Together home screen'}
 ];
 const tabs=document.getElementById('evoTabs'),stage=document.getElementById('evoStage');
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 tabs.innerHTML=evo.map((e,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="s">${e.s}</span>${esc(e.arrow)} →</button>`).join('');
 const showEvo=i=>{const e=evo[i];
   tabs.querySelectorAll('.tab').forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});
