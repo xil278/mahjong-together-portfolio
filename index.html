@@ -832,7 +832,7 @@ const evo=[
  {s:'03',arrow:'Participation',name:'Mahjong Together',stage:'Prototype V2 · Week 10',pts:['Beginner tutorials','Spectator learning & peer Q&A','Hands-on digital gameplay','Coded with help from Claude'],img:'assets/home.webp',alt:'Mahjong Together home screen'}
 ];
 const tabs=document.getElementById('evoTabs'),stage=document.getElementById('evoStage');
-tabs.innerHTML=evo.map((e,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="s">${e.s}</span>${esc(e.arrow)} →</button>`).join('');
+tabs.innerHTML=evo.map((e,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="s">${e.s}</span>${esc(e.arrow)}${i<evo.length-1?' →':''}</button>`).join('');
 const showEvo=i=>{const e=evo[i];
   tabs.querySelectorAll('.tab').forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});
   stage.innerHTML=`<div class="txt fade"><div class="eyebrow">${esc(e.stage)}</div><h3>${esc(e.name)}</h3><ul>${e.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div><div class="pic fade"><img src="${e.img}" alt="${esc(e.alt)}"></div>`;
