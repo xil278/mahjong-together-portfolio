@@ -326,6 +326,10 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 @keyframes prog{to{width:100%}}
 .screen{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:0 20px 40px rgba(29,66,48,.12)}
 .screen img{border-radius:8px;width:100%;max-height:520px;object-fit:contain;background:#fff}
+.built{display:flex;gap:14px;align-items:center;margin-top:18px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:15px;max-width:760px}
+.built .tile{width:30px;height:38px;font-size:16px;flex:none;box-shadow:0 3px 0 var(--g6)}
+.built{display:flex;gap:16px;align-items:center;margin-top:20px;background:var(--paper);border:1px dashed var(--gold);border-radius:var(--r);padding:16px 20px;font-size:15.5px;max-width:760px}
+.built .tile{width:40px;height:50px;font-family:var(--sans);font-size:15px;flex:none;box-shadow:0 4px 0 var(--g6)}
 .banner{margin-top:24px;background:var(--g8);color:var(--cream);border-radius:var(--r);padding:20px 28px;font-family:var(--serif);font-size:23px}
 .banner b{color:var(--gold2);font-weight:500}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
@@ -341,6 +345,8 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
     <div class="eyebrow">Prototype V2 · Mahjong Together</div>
     <h2>A gradual pathway into participation.</h2>
     <p class="lead">Stay at the edge as long as you need; step closer when you're ready. <a href="https://mahjongtogether.vercel.app/" target="_blank" rel="noopener">Try it ↗</a></p>
+    <div class="built rv"><span class="tile green">AI</span><div><b>How we built it.</b> We built the web prototype with Claude, using AI-assisted coding to go from paper steps to a playable, testable site in days instead of weeks.</div></div>
+    <div class="built rv"><span class="tile green">✦</span><div><b>Built with Claude.</b> We used Claude to build the prototype web app, which let us turn testing feedback into a new version quickly between evaluation rounds.</div></div>
     <div class="path">
       <div class="steps" id="steps"></div>
       <div class="screen rv zoom"><img id="stepImg" src="assets/learn.webp" alt=""></div>
@@ -521,7 +527,7 @@ details p{font-size:15.5px}
     <h2>Four perspectives. One shared table.</h2>
     <div class="team">
       <div class="member rv"><div class="w">東</div><h3>Xinyi Liu</h3><div class="bar"></div><div class="k">RESEARCH</div><p>Key concepts &amp; theories</p><div class="k">PROTOTYPE</div><p>User testing</p></div>
-      <div class="member rv"><div class="w">南</div><h3>Sihan Wang</h3><div class="bar"></div><div class="k">RESEARCH</div><p>Competitive space</p><div class="k">PROTOTYPE</div><p>User testing</p></div>
+      <div class="member rv"><div class="w">南</div><h3>Sihan Wang</h3><div class="bar"></div><div class="k">RESEARCH</div><p>Competitive space</p><div class="k">PROTOTYPE</div><p>Overall prototype design · User testing</p></div>
       <div class="member rv"><div class="w">西</div><h3>Xintong Liu</h3><div class="bar"></div><div class="k">RESEARCH</div><p>Technology &amp; prototype</p><div class="k">PROTOTYPE</div><p>Framing &amp; steps of the initial prototype</p></div>
       <div class="member rv"><div class="w">北</div><h3>Junyou Feng</h3><div class="bar"></div><div class="k">RESEARCH</div><p>Social setting</p><div class="k">PROTOTYPE</div><p>Gathering research materials</p></div>
     </div>
@@ -604,7 +610,7 @@ document.querySelectorAll('.flip,.mtile').forEach(b=>b.addEventListener('click',
 const evo=[
  {s:'01',arrow:'Connection',name:'Mahjong Mate',stage:'Phase 1 · Initial concept',pts:['Cross-community matchmaking','Game discovery & coordination','Collaborative rule learning'],img:'assets/wireframes.webp',alt:'Mahjong Mate low-fidelity wireframes',img2:'assets/figjam.webp'},
  {s:'02',arrow:'Instruction',name:'AI Mahjong Coach',stage:'Prototype V1 · Weeks 7–8',pts:['Animated, step-by-step rule explanations','Contextual help during physical play','Planned as Wizard-of-Oz; built as a rule-based private coach'],img:'assets/v1-setup.webp',alt:'Wizard-of-Oz setup diagram: four players and a hidden wizard'},
- {s:'03',arrow:'Participation',name:'Mahjong Together',stage:'Prototype V2 · Week 10',pts:['Beginner tutorials','Spectator learning & peer Q&A','Hands-on digital gameplay'],img:'assets/home.webp',alt:'Mahjong Together home screen'}
+ {s:'03',arrow:'Participation',name:'Mahjong Together',stage:'Prototype V2 · Week 10',pts:['Beginner tutorials','Spectator learning & peer Q&A','Hands-on digital gameplay','Web prototype built with Claude'],img:'assets/home.webp',alt:'Mahjong Together home screen'}
 ];
 const tabs=document.getElementById('evoTabs'),stage=document.getElementById('evoStage');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
