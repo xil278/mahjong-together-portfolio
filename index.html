@@ -671,8 +671,9 @@ details p{font-size:15.5px}
 <!-- MEDIA -->
 <style>
 .media{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;margin-top:28px}
-.video{aspect-ratio:16/9;border-radius:var(--r);background:var(--g8);display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--gold2);text-align:center;padding:20px}
-.video iframe{width:100%;height:100%;border:0;border-radius:var(--r)}
+.video{aspect-ratio:16/9;border-radius:var(--r);background:var(--g8);overflow:hidden;box-shadow:0 20px 40px rgba(29,66,48,.18)}
+.vlink{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--g6)}
+.video iframe{width:100%;height:100%;border:0;display:block}
 .links a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px;text-decoration:none;color:var(--ink);font-weight:600;transition:all .2s}
 .links a:hover{border-color:var(--g6);transform:translateX(4px)}
 .links a span{font-weight:400;font-size:13px;color:var(--muted);white-space:nowrap}
@@ -683,8 +684,9 @@ details p{font-size:15.5px}
     <div class="eyebrow">Project resources</div>
     <h2>Watch, read, and play.</h2>
     <div class="media">
-      <div class="video rv"><!-- TODO: replace with YouTube embed iframe --><div style="font-family:var(--serif);font-size:30px">▶ Final presentation</div><div style="font-size:14px;margin-top:6px">Video link coming soon</div></div>
+      <div class="vwrap rv"><div class="video"><iframe src="https://drive.google.com/file/d/1gfvR9kToC_HV4eGkOpjoRLZzbvYHCyvQ/preview" title="Mahjong Together final presentation video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div><a class="vlink" href="https://drive.google.com/file/d/1gfvR9kToC_HV4eGkOpjoRLZzbvYHCyvQ/view" target="_blank" rel="noopener">Video not loading? Watch it on Google Drive ↗</a></div>
       <div class="links">
+        <a class="rv" href="https://drive.google.com/file/d/1gfvR9kToC_HV4eGkOpjoRLZzbvYHCyvQ/view" target="_blank" rel="noopener">Presentation video <span>↗</span></a>
         <a class="rv" href="https://mahjongtogether.vercel.app/" target="_blank" rel="noopener">Interactive prototype <span>↗</span></a>
         <a class="rv" href="https://docs.google.com/presentation/d/1ef6hzuzgtFEOSmn3LRYkt2EDv7cTXJJDUljtmSY9QW8/edit?usp=sharing" target="_blank" rel="noopener">Final slides (Google Slides) <span>↗</span></a>
         <a class="rv" href="https://drive.google.com/file/d/1OLzAQx19adN36tj0-8GRedBLXSMaB8t7/view" target="_blank" rel="noopener">Phase 1 · Idea pitch <span>↗</span></a>
