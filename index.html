@@ -132,30 +132,8 @@ img.zoom-me{cursor:zoom-in}
   <a class="scroll-hint" href="#ch-problem" aria-label="Scroll to the next section">SCROLL<span class="ring">↓</span></a>
 </header>
 
-<!-- TLDR -->
-<style>
-.tldr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-.tldr .card{border-top:4px solid var(--g6)}
-.tldr .card:nth-child(1){border-top-color:var(--red)}.tldr .card:nth-child(3){border-top-color:var(--gold)}
-.tldr .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-.tldr p{font-size:15.5px;color:var(--muted);margin-top:6px}
-@media(max-width:860px){.tldr{grid-template-columns:1fr}}
-</style>
 <!-- CHAPTER -->
 <div class="chapter" id="ch-problem"><div class="wrap"><span class="num">東</span><div><div class="k">CHAPTER 1 · PROBLEM</div><h2>Why newcomers stay outside</h2><p>The social setting, our survey, and what the Mahjong community says.</p></div></div></div>
-
-<section id="overview">
-  <div class="wrap">
-    <div class="eyebrow">In one minute</div>
-    <h2>Mahjong is more than a game.</h2>
-    <p class="lead">It's a social practice. But for newcomers, joining an established table can be intimidating.</p>
-    <div class="tldr">
-      <div class="card rv"><div class="k">Problem</div><h3>Interested, but outside</h3><p>Hard to find players, learn regional rules, or risk slowing others down.</p></div>
-      <div class="card rv"><div class="k">Concept</div><h3>A gradual way in</h3><p><b>Learn → Observe → Discuss → Participate</b>, at your own pace.</p></div>
-      <div class="card rv"><div class="k">Lesson</div><h3>Teaching ≠ belonging</h3><p>Easier to understand isn't the same as easier to join.</p></div>
-    </div>
-  </div>
-</section>
 
 <!-- PROBLEM -->
 <style>
@@ -389,6 +367,14 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 .screen img{border-radius:8px;width:100%;max-height:520px;object-fit:contain;background:#fff}
 .built{display:flex;gap:14px;align-items:center;margin-top:18px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:15px;max-width:760px}
 .built .tile{width:30px;height:38px;font-size:16px;flex:none;box-shadow:0 3px 0 var(--g6)}
+.ptiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px;position:relative}
+.ptiles::before{content:"";position:absolute;left:12%;right:12%;top:44px;border-top:2px dashed var(--gold2);z-index:0}
+.pt{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center}
+.pt .tile{width:70px;height:88px;font-size:42px;margin-bottom:14px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pt:hover .tile{transform:translateY(-8px) rotate(-4deg)}
+.pt b{font-family:var(--serif);font-size:26px;color:var(--g8)}
+.pt span:not(.tile){font-size:14.5px;color:var(--muted)}
+@media(max-width:700px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ptiles::before{display:none}}
 .banner{margin-top:24px;background:var(--g8);color:var(--cream);border-radius:var(--r);padding:20px 28px;font-family:var(--serif);font-size:23px}
 .banner b{color:var(--gold2);font-weight:500}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
@@ -403,14 +389,14 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
   <div class="wrap">
     <div class="eyebrow">Prototype V2 · Mahjong Together</div>
     <h2>A gradual pathway into participation.</h2>
-    <p class="lead">Stay at the edge as long as you need; step closer when you're ready. <a href="https://mahjongtogether.vercel.app/" target="_blank" rel="noopener">Try it ↗</a></p>
+    <p class="lead">Stay at the edge as long as you need; step closer when you're ready. <a href="https://mahjongtogether.vercel.app/" target="_blank" rel="noopener" style="white-space:nowrap">Try it ↗</a></p>
     <div class="built rv"><span class="tile green">✦</span><div><b>How we built it.</b> Our team designed the flow, the screens and the user tests. We used Claude as a coding assistant to turn those designs into a working web app we could test in class.</div></div>
-    <div class="path">
-      <div class="steps" id="steps"></div>
-      <div class="screen rv zoom"><img class="zoom-me" id="stepImg" src="assets/learn.webp" alt=""></div>
+    <div class="ptiles">
+      <div class="pt rv"><span class="tile green">學</span><b>Learn</b><span>Short rule lessons</span></div>
+      <div class="pt rv"><span class="tile green">看</span><b>Observe</b><span>Watch real games</span></div>
+      <div class="pt rv"><span class="tile green">問</span><b>Discuss</b><span>Ask in table chat</span></div>
+      <div class="pt rv"><span class="tile red">打</span><b>Participate</b><span>Play your first hand</span></div>
     </div>
-    <div class="banner rv">Multiple levels of participation create a <b>low-pressure pathway</b> into the Mahjong community.</div>
-    <p class="note">Screenshots from the final prototype; the demo includes simulated participants.</p>
   </div>
 </section>
 
@@ -497,11 +483,15 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 
 <!-- EVAL 2 -->
 <style>
-.e2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.e2 .photo img{border-radius:var(--r);max-height:520px;width:100%;object-fit:cover}
+.e2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:20px}
+.e2 .photo img{border-radius:var(--r);height:360px;width:100%;object-fit:cover;object-position:center 30%}
+.q2{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.3;color:var(--g8);border-left:3px solid var(--g6);padding:6px 0 6px 16px;margin-top:16px}
+.q2.bad{border-left-color:var(--red)}
+.q2 .ok{display:block;font-family:var(--sans);font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g6);margin-bottom:2px}
+.q2.bad .ok{color:var(--red)}
 .sat{display:flex;align-items:baseline;gap:14px}
 .sat .big{font-family:var(--serif);font-size:84px;color:var(--g6);line-height:1;font-weight:600}
-.tilebox{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-top:60px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:34px}
+.tilebox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:center;margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:34px}
 .mtile{width:150px;height:190px;perspective:800px;background:none;border:0;padding:0}
 .mtile .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
 .mtile.on .in{transform:rotateY(180deg)}
@@ -516,14 +506,14 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
   <div class="wrap">
     <div class="eyebrow">Second evaluation · Week 10</div>
     <h2>From feedback to cultural accessibility.</h2>
+    <p class="lead">In-class test with classmates + a short survey.</p>
     <div class="e2">
+      <div class="photo rv zoom"><img class="zoom-me" src="assets/eval-session.webp" alt="Classmates trying the prototype during the Week 10 session"></div>
       <div>
-        <p class="lead">In-class evaluation with classmates, then a post-prototype survey.</p>
-        <div class="sat rv" style="margin-top:18px"><div class="big">5/5</div><div>overall satisfaction<br><span class="note" style="margin:0">n = 3 responses</span></div></div>
-        <blockquote class="rv" style="border-left-color:var(--g6)">“It was easy to learn the game and showed the real board well.”<cite>Positive feedback</cite></blockquote>
-        <blockquote class="rv">“Some people may be unfamiliar with Chinese characters.”<cite>Remaining barrier</cite></blockquote>
+        <div class="sat rv"><div class="big">5/5</div><div>overall satisfaction<br><span class="note" style="margin:0">n = 3 responses</span></div></div>
+        <div class="q2 rv"><span class="ok">Worked</span>“It was easy to learn the game and showed the real board well.”</div>
+        <div class="q2 bad rv"><span class="ok">Barrier</span>“Some people may be unfamiliar with Chinese characters.”</div>
       </div>
-      <div class="photo rv zoom"><img class="zoom-me" src="assets/eval-session.webp" alt="Classmates trying the prototype during the Week 10 session"><div class="cap">Week 10 in-class evaluation.</div></div>
     </div>
     <div class="tilebox rv">
       <div>
@@ -535,8 +525,8 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
       </div>
       <div>
         <span style="display:inline-block;background:var(--red);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.1em;padding:6px 12px;border-radius:999px">NEW · ADDED AFTER WEEK 10 FEEDBACK</span>
-        <h3 style="font-size:34px;margin:6px 0 10px">Interactive tile translation</h3>
-        <p style="font-family:var(--serif);font-size:24px;line-height:1.3;color:var(--g8)"><b>Click any tile to see its English name.</b></p><p style="margin-top:8px">Players still learn the real tiles, <b>without the language barrier</b>.</p>
+        <h3 style="font-size:32px;margin:8px 0 6px">Interactive tile translation</h3>
+        <p style="font-family:var(--serif);font-size:22px;line-height:1.3;color:var(--g8)"><b>Click any tile to see its English name</b>, so the language barrier goes away.</p>
         <p class="note">Not yet formally evaluated.</p>
       </div>
     </div>
@@ -844,26 +834,6 @@ showEvo(0);
 const ba=document.getElementById('ba'),pb=document.getElementById('pivotBtn'),pl=document.getElementById('pivotLbl');
 pb.addEventListener('click',()=>{const on=ba.classList.toggle('on');pb.classList.remove('pulse');pl.textContent=on?'BACK':'PIVOT'});
 
-// pathway
-const steps=[
- {n:'01',t:'Learn',d:'Essential rules in short lessons',img:'assets/learn.webp',alt:'Tutorial: Draw, Discard, Win'},
- {n:'02',t:'Observe',d:'Watch experienced players live',img:'assets/observe.webp',alt:'Spectator view of a live game'},
- {n:'03',t:'Discuss',d:'Ask questions in table chat',img:'assets/discuss.webp',alt:'Table chat with quick reactions'},
- {n:'04',t:'Participate',d:'Start a game and play',img:'assets/participate.webp',alt:'Game screen: choose 3 tiles to exchange'}
-];
-const sl=document.getElementById('steps'),si=document.getElementById('stepImg');
-sl.innerHTML=steps.map((s,i)=>`<button class="step" data-i="${i}"><span class="no">${s.n}</span><div><b>${s.t}</b><span>${s.d}</span></div></button>`).join('');
-let cur=0,timer=null,auto=!reduce;
-const showStep=(i,fromAuto)=>{cur=i;const s=steps[i];
-  sl.querySelectorAll('.step').forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('auto',k===i&&auto)});
-  si.classList.remove('fade');void si.offsetWidth;si.classList.add('fade');si.src=s.img;si.alt=s.alt;
-};
-sl.addEventListener('click',e=>{const b=e.target.closest('.step');if(!b)return;auto=false;clearInterval(timer);showStep(+b.dataset.i)});
-showStep(0);
-const pIO=new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting&&auto&&!timer){timer=setInterval(()=>{if(auto)showStep((cur+1)%steps.length)},5000)}
-}),{threshold:.4});
-pIO.observe(sl);
 }
 </script>
 </body>
