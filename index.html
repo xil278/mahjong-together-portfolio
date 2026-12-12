@@ -404,7 +404,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
     <div class="eyebrow">Prototype V2 · Mahjong Together</div>
     <h2>A gradual pathway into participation.</h2>
     <p class="lead">Stay at the edge as long as you need; step closer when you're ready. <a href="https://mahjongtogether.vercel.app/" target="_blank" rel="noopener">Try it ↗</a></p>
-    <div class="built rv"><span class="tile green">✦</span><div><b>Built with Claude.</b> We used Claude to build the prototype web app, which let us turn testing feedback into a new version quickly between evaluation rounds.</div></div>
+    <div class="built rv"><span class="tile green">✦</span><div><b>How we built it.</b> Our team designed the flow, the screens and the user tests. We used Claude as a coding assistant to turn those designs into a working web app we could test in class.</div></div>
     <div class="path">
       <div class="steps" id="steps"></div>
       <div class="screen rv zoom"><img class="zoom-me" id="stepImg" src="assets/learn.webp" alt=""></div>
@@ -827,7 +827,7 @@ showW(0);
 const evo=[
  {s:'01',arrow:'Connection',name:'Mahjong Mate',stage:'Phase 1 · Initial concept',pts:['Cross-community matchmaking','Game discovery & coordination','Collaborative rule learning'],img:'assets/wireframes.webp',alt:'Mahjong Mate low-fidelity wireframes',img2:'assets/figjam.webp'},
  {s:'02',arrow:'Instruction',name:'AI Mahjong Coach',stage:'Prototype V1 · Weeks 7–8',pts:['Animated, step-by-step rule explanations','Contextual help during physical play','Planned as Wizard-of-Oz; built as a rule-based private coach'],img:'assets/v1-setup.webp',alt:'Wizard-of-Oz setup diagram: four players and a hidden wizard'},
- {s:'03',arrow:'Participation',name:'Mahjong Together',stage:'Prototype V2 · Week 10',pts:['Beginner tutorials','Spectator learning & peer Q&A','Hands-on digital gameplay','Web prototype built with Claude'],img:'assets/home.webp',alt:'Mahjong Together home screen'}
+ {s:'03',arrow:'Participation',name:'Mahjong Together',stage:'Prototype V2 · Week 10',pts:['Beginner tutorials','Spectator learning & peer Q&A','Hands-on digital gameplay','Coded with help from Claude'],img:'assets/home.webp',alt:'Mahjong Together home screen'}
 ];
 const tabs=document.getElementById('evoTabs'),stage=document.getElementById('evoStage');
 tabs.innerHTML=evo.map((e,i)=>`<button class="tab" role="tab" data-i="${i}"><span class="s">${e.s}</span>${esc(e.arrow)} →</button>`).join('');
