@@ -296,7 +296,8 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 .v1{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin-top:24px}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .feat .card{padding:18px}
-.feat h3{font-size:21px;margin-bottom:4px}
+.feat h3{font-size:22px;margin:8px 0 2px}
+.feat .ic{display:inline-flex;width:34px;height:42px;align-items:center;justify-content:center;background:linear-gradient(#fffdf6,#efe7d2);border-radius:6px;box-shadow:0 3px 0 var(--g6);color:var(--g6);font-weight:700;font-size:17px}
 .feat p{font-size:14.5px;color:var(--muted)}
 .v1 .pics{display:grid;grid-template-columns:.8fr 1fr;gap:14px;align-items:end}
 .v1 .pics img{border-radius:12px;border:1px solid var(--line)}
@@ -309,10 +310,10 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
     <p class="lead">Our first hypothesis: clear rule help during play would let newcomers join with confidence.</p>
     <div class="v1">
       <div class="feat">
-        <div class="card rv"><h3>Step-by-step setup</h3><p>Tiles, seats, wall and deal, each step ending with a group check like “Has everyone prepared the tiles?”</p></div>
-        <div class="card rv"><h3>Four regional styles</h3><p>Sichuan, Hong Kong, Japanese Riichi and American, with every rule tied to a cited source.</p></div>
-        <div class="card rv"><h3>Public vs. private help</h3><p>A Shared Table for group questions, and My Private Coach for questions about your own hand.</p></div>
-        <div class="card rv"><h3>Honest when unsure</h3><p>If a rule isn't verified, the coach says so instead of guessing.</p></div>
+        <div class="card rv"><span class="ic">①</span><h3>Step-by-step setup</h3><p>A group check after every step.</p></div>
+        <div class="card rv"><span class="ic">④</span><h3>Four regional styles</h3><p>Sichuan, HK, Riichi, American. Every rule cited.</p></div>
+        <div class="card rv"><span class="ic">⇄</span><h3>Public vs. private help</h3><p>Shared Table + My Private Coach.</p></div>
+        <div class="card rv"><span class="ic">?</span><h3>Honest when unsure</h3><p>Says so instead of guessing.</p></div>
       </div>
       <div class="pics rv zoom">
         <img class="zoom-me" src="assets/v1-phone.webp" alt="V1 phone screen showing the current stage with help and ready buttons" style="background:#0d0d0d;padding:8px">
