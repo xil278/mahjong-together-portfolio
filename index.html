@@ -189,7 +189,8 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 .flip{perspective:1000px;height:250px;background:none;border:0;padding:0;text-align:left}
 .flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
 .flip.on .in{transform:rotateY(180deg)}
-@media(hover:hover){.flip:hover .in{transform:rotateY(180deg)}.flip.on:hover .in{transform:rotateY(180deg)}}
+.flip .in{transition:transform 1.1s cubic-bezier(.45,.05,.25,1) .15s}
+@media(hover:hover){.flip:hover .in{transform:rotateY(180deg);transition-delay:.45s}}
 .flip:focus-visible .in{transform:rotateY(180deg)}
 .flip:focus-visible{outline:none}
 .flips.peek .flip .in{animation:peek 1.6s ease .3s 1}
@@ -228,15 +229,15 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
     <p style="font-size:16px;color:var(--muted);margin-top:4px">What beginners say online. <b style="color:var(--g8)">Hover over a card</b> (or tap) to flip it.</p>
     <div class="flips" id="flips">
       <button class="flip rv" aria-pressed="false"><div class="in">
-        <div class="f"><span class="corner"></span><div class="src">REDDIT · r/MAHJONG</div><h3>Rule &amp; terminology confusion</h3><span class="pill"><i>↻</i> Flip for evidence</span></div>
+        <div class="f"><span class="corner"></span><div class="src">REDDIT · r/MAHJONG</div><h3>Rule &amp; terminology confusion</h3></div>
         <div class="b"><ul><li>A beginner struggled with terms like Chow, Meld and Flower tiles despite tutorials and apps.</li><li>Different rule explanations added confusion.</li></ul><div class="ins">General tutorials may not give beginners enough context.</div><a href="https://www.reddit.com/r/Mahjong/comments/1985lcf/beginner_with_many_questions/" target="_blank" rel="noopener">View thread ↗</a></div>
       </div></button>
       <button class="flip rv" aria-pressed="false"><div class="in">
-        <div class="f"><span class="corner"></span><div class="src">REDDIT · r/MAHJONG</div><h3>Sichuan Mahjong: tile exchange</h3><span class="pill"><i>↻</i> Flip for evidence</span></div>
+        <div class="f"><span class="corner"></span><div class="src">REDDIT · r/MAHJONG</div><h3>Sichuan Mahjong: tile exchange</h3></div>
         <div class="b"><ul><li>Players discussed how the exchange-three-tiles rule works.</li><li>Questions about variations and why tiles are exchanged.</li></ul><div class="ins">Beginners may benefit from rule-specific, step-by-step help.</div><a href="https://www.reddit.com/r/Mahjong/comments/1k0vez1/tile_swapping_in_sbr/" target="_blank" rel="noopener">View thread ↗</a></div>
       </div></button>
       <button class="flip rv" aria-pressed="false"><div class="in">
-        <div class="f"><span class="corner"></span><div class="src">REDDIT · r/MAHJONG</div><h3>Learning through people</h3><span class="pill"><i>↻</i> Flip for evidence</span></div>
+        <div class="f"><span class="corner"></span><div class="src">REDDIT · r/MAHJONG</div><h3>Learning through people</h3></div>
         <div class="b"><ul><li>A player sought in-person guidance after struggling with written rules.</li><li>Learning with experienced players was seen as a helpful alternative.</li></ul><div class="ins">Human interaction may play a key role in learning.</div><a href="https://www.reddit.com/r/Mahjong/comments/x94tdp/looking_to_learn/" target="_blank" rel="noopener">View thread ↗</a></div>
       </div></button>
     </div>
