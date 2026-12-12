@@ -554,7 +554,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 .tc .t{font-size:14px;font-weight:700;color:#24563a}
 .tc .t span{font-weight:400;color:var(--muted)}
 .tc p{font-size:15.5px;margin-top:4px}
-.tc .ap{font-size:15px;color:var(--gold);font-weight:600;margin-top:4px}
+.tc .ap{font-family:var(--serif);font-size:22px;color:var(--g8);margin-top:2px;line-height:1.25}
 .tc.red{border-left:4px solid var(--red)}.tc.red .t{color:var(--red)}
 .rings{animation:spin 60s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -564,13 +564,14 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
   <div class="wrap">
     <div class="eyebrow">Designing for social participation</div>
     <h2>Learning is a social process.</h2>
+    <p class="lead">Four ideas from the readings, and what each one means for our design.</p>
     <div class="theory">
       <div class="rv zoom"><img src="assets/lpp-rings.webp" alt="Concentric rings from periphery to centre: Observe, Ask questions, Help others, Play"></div>
       <div>
-        <div class="tc rv"><div class="t">Legitimate Peripheral Participation <span>· Bryant, Forte &amp; Bruckman 2005</span></div><p>Newcomers grow through low-risk, peripheral participation.</p><div class="ap">→ watch · ask · help · play, at your own pace.</div></div>
-        <div class="tc rv"><div class="t">Computer-Supported Collaborative Learning <span>· Stahl et al. 2022</span></div><p>Knowledge is built through discussion and joint problem-solving.</p><div class="ap">→ spectator Q&amp;A turns confusion into shared learning.</div></div>
-        <div class="tc rv"><div class="t">Social Translucence <span>· Erickson &amp; Kellogg 2000</span></div><p>Making others' actions visible supports social processes.</p><div class="ap">→ spectators see all four hands, so questions have a shared reference.</div></div>
-        <div class="tc red rv"><div class="t">Continued participation <span>· Joyce &amp; Kraut 2006</span></div><p><span style="font-family:var(--serif);font-size:38px;color:var(--red)"><span data-count="44">0</span>% → <span data-count="56">0</span>%</span><br>Newcomers posted again more often when their first post got a reply.</p><div class="ap">→ replies matter; silence may push newcomers away.</div></div>
+        <div class="tc rv"><div class="t">Legitimate Peripheral Participation <span>· Bryant et al. 2005</span></div><div class="ap">Watching is a real way to start.</div></div>
+        <div class="tc rv"><div class="t">Collaborative Learning <span>· Stahl et al. 2022</span></div><div class="ap">Questions in chat turn into shared learning.</div></div>
+        <div class="tc rv"><div class="t">Social Translucence <span>· Erickson &amp; Kellogg 2000</span></div><div class="ap">Seeing all four hands makes reasoning visible.</div></div>
+        <div class="tc red rv"><div class="t">Continued Participation <span>· Joyce &amp; Kraut 2006</span></div><div class="ap">Replies bring newcomers back: <span style="font-family:var(--serif);font-size:30px;color:var(--red)"><span data-count="56">0</span>%</span> posted again after a reply, vs. 44% without one.</div></div>
       </div>
     </div>
   </div>
@@ -581,7 +582,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
 .dark .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:var(--cream)}
 .dark .card:hover{box-shadow:none;background:rgba(255,255,255,.09)}
-.cols3 h3{font-size:23px;margin-bottom:8px}
+.cols3 h3{font-size:25px;margin-top:8px;line-height:1.2}
 .cols3 ul{padding-left:18px;font-size:15.5px}
 .cols3 li{margin:5px 0}
 @media(max-width:860px){.cols3{grid-template-columns:1fr}}
@@ -597,10 +598,11 @@ details p{font-size:15.5px}
   <div class="wrap">
     <div class="eyebrow">Reflection</div>
     <h2>Easier to understand is not the same as easier to join.</h2>
+    <p class="lead">Our biggest lesson: rules were never the only barrier. People need a safe place to act and other people to answer them.</p>
     <div class="cols3">
-      <div class="card rv"><h3>What we learned</h3><ul><li>Social barriers matter as much as rules.</li><li>People need chances to act, not just instructions.</li><li>Tech should support people and cultural access.</li></ul></div>
-      <div class="card rv"><h3>Would it reach critical mass?</h3><ul><li>Needs enough active players and spectators</li><li>Needs peers who answer newcomers</li><li>Needs accurate rules and a welcoming culture</li></ul></div>
-      <div class="card rv"><h3>Next steps</h3><ul><li>Contextual rule tooltips</li><li>Test tile translation with diverse players</li><li>Pilot in a Mahjong club; track spectator → player</li></ul></div>
+      <div class="card rv"><div class="eyebrow">What we learned</div><h3>Social barriers matter as much as rules.</h3></div>
+      <div class="card rv"><div class="eyebrow">Would it work?</div><h3>Only with enough players, and peers who answer newcomers.</h3></div>
+      <div class="card rv"><div class="eyebrow">Next step</div><h3>Pilot it in a real Mahjong club.</h3></div>
     </div>
     <details class="rv">
       <summary>Read our full reflection</summary>
