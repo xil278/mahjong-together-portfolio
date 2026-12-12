@@ -418,13 +418,53 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 <style>
 .walk{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;margin-top:30px;align-items:start}
 .wlist{display:flex;flex-direction:column;gap:6px}
-.wlist button{flex:none;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;border-left:3px solid var(--line);padding:9px 14px;font-size:15px;color:var(--muted);transition:all .25s}
-.wlist button span{font-family:var(--serif);color:var(--gold);font-size:18px;width:22px}
+.wlist button{flex:none;display:flex;gap:14px;align-items:center;text-align:left;background:none;border:0;border-radius:12px;padding:8px 12px;font-size:15px;color:var(--muted);transition:all .25s}
+.wlist .ico{width:40px;height:50px;flex:none;border-radius:8px;background:linear-gradient(#fffdf6,#efe7d2);box-shadow:0 4px 0 var(--line);display:flex;align-items:center;justify-content:center;color:var(--g6);transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.wlist .ico svg{width:22px;height:22px}
+.wlist button:hover .ico{transform:translateY(-4px) rotate(-4deg);box-shadow:0 6px 0 var(--g6)}
+.wlist button.on{background:var(--paper);color:var(--g8);font-weight:600}
+.wlist button.on .ico{background:var(--g8);color:var(--gold2);box-shadow:0 4px 0 var(--gold);animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.8) rotateY(180deg)}100%{transform:none}}
+.wtabs{position:absolute;top:12px;right:12px;display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;z-index:2}
+.wtabs button{border:0;background:none;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.wtabs button.on{background:var(--g6);color:#fff}
+.demo{width:100%;max-width:560px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(29,66,48,.14);padding:22px;font-size:14px}
+.demo .lbl{font-size:12px;font-weight:600;color:var(--g6)}
+.demo h4{font-size:20px;font-weight:700;margin:2px 0 10px;color:#222}
+.demo input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #9bb59a;border-radius:8px;background:#fafaf6}
+.av{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:12px}
+.av button{aspect-ratio:1;border:1px solid #e6e4de;background:#f3f2ee;border-radius:10px;font-size:20px;transition:transform .2s}
+.av button:hover{transform:scale(1.1)}
+.av button.on{border:2px solid var(--g6);background:#eef5ec}
+.preview{margin-top:12px;font-size:13px;color:#666}
+.gbtn{border:0;background:var(--g6);color:#fff;border-radius:999px;padding:9px 18px;font-weight:600;font-size:13.5px;transition:opacity .2s}
+.gbtn:disabled{opacity:.35;cursor:not-allowed}
+.obtn{border:1px solid #ddd;background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:13.5px;color:#333}
+.lsn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.ltable{background:radial-gradient(circle,#3b7550,#24563a);border-radius:12px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px}
+.ltable .mt{width:36px;height:46px;border-radius:6px;background:linear-gradient(#fffdf6,#efe7d2);box-shadow:0 3px 0 #1d4230;display:flex;align-items:center;justify-content:center;font-family:var(--han);font-size:22px;color:var(--g6);animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.ltable .mt.red{color:var(--red)}
+.ltable .arrow{color:var(--gold2);font-size:20px}
+.bars{display:flex;gap:5px;margin-bottom:10px}.bars i{height:4px;flex:1;border-radius:4px;background:#e5e5e0;transition:background .3s}.bars i.on{background:var(--g6)}
+.lnav{display:flex;gap:8px;margin-top:12px}
+.chips2{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.chips2 button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;transition:all .2s}
+.chips2 button:hover{border-color:var(--g6);background:#eef5ec;transform:translateY(-2px)}
+.chatlog{height:120px;overflow-y:auto;border-top:1px solid #eee;padding-top:8px;display:flex;flex-direction:column;gap:6px}
+.chatlog .msg{align-self:flex-start;background:#eef5ec;border-radius:12px 12px 12px 2px;padding:6px 11px;font-size:13px;animation:fadeIn .3s ease}
+.chatlog .empty{color:#999;font-size:13px}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.seat{border:1px solid #e6e4de;border-radius:10px;padding:10px 4px;text-align:center;font-size:12.5px;transition:all .3s}
+.seat .e{font-size:22px;display:block}
+.seat .st{font-size:11px;color:#999}
+.seat.ready{border-color:var(--g6);background:#eef5ec}.seat.ready .st{color:var(--g6);font-weight:600}
+.demo-note{font-size:11.5px;color:#999;margin-top:10px}
+.wlist .nm{white-space:nowrap}
 .wlist button:hover{color:var(--g8)}
 .wlist button.on{border-left-color:var(--g6);color:var(--g8);font-weight:600;background:var(--paper)}
 .wstage{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.wimg{background:#f7f5ef;border-bottom:1px solid var(--line);height:clamp(240px,34vw,400px);display:flex;align-items:center;justify-content:center;padding:18px}
-.wimg img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 8px 24px rgba(29,66,48,.12)}
+.wimg{position:relative;background:#f7f5ef;padding-top:56px!important;border-bottom:1px solid var(--line);min-height:clamp(260px,34vw,400px);display:flex;align-items:center;justify-content:center;padding:18px}
+.wimg>img{max-width:100%;max-height:360px;object-fit:contain;border-radius:8px;box-shadow:0 8px 24px rgba(29,66,48,.12)}
 .wimg .quad{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;height:100%}
 .wimg .quad img{width:100%;height:100%;object-fit:cover;object-position:left center;box-shadow:none;border:1px solid var(--line)}
 .wtxt{padding:24px 28px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
@@ -441,7 +481,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
   <div class="wrap">
     <div class="eyebrow">Prototype V2 · Design details</div>
     <h2>How we designed each step.</h2>
-    <p class="lead">Walk through the live prototype one screen at a time.</p>
+    <p class="lead">Walk through the prototype one step at a time. Steps with <b>Try it</b> work right here on this page.</p>
     <div class="walk rv">
       <div class="wlist" id="wlist"></div>
       <div>
@@ -450,6 +490,87 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
           <div class="wtxt fade" id="wtxt"></div>
           <div class="wnav"><button id="wprev">← Back</button><span class="cnt" id="wcnt"></span><button id="wnext">Next →</button></div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVAL 2 -->
+<style>
+.e2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.e2 .photo img{border-radius:var(--r);max-height:520px;width:100%;object-fit:cover}
+.sat{display:flex;align-items:baseline;gap:14px}
+.sat .big{font-family:var(--serif);font-size:84px;color:var(--g6);line-height:1;font-weight:600}
+.tilebox{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-top:60px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:34px}
+.mtile{width:150px;height:190px;perspective:800px;background:none;border:0;padding:0}
+.mtile .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.mtile.on .in{transform:rotateY(180deg)}
+.mtile .f,.mtile .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;background:linear-gradient(#fffdf6,#efe7d2);box-shadow:0 8px 0 var(--g6),0 16px 30px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.mtile .b{transform:rotateY(180deg)}
+.mtile .b b{font-family:var(--serif);font-size:30px;color:var(--g8);line-height:1;text-align:center}
+.mtile .b span{font-size:13px;color:var(--gold);margin-top:10px;border-top:1px solid var(--gold2);padding-top:6px}
+.tap{font-size:13px;color:var(--gold);text-align:center;margin-top:16px;font-weight:600}
+@media(max-width:800px){.e2,.tilebox{grid-template-columns:1fr}.mtile{margin:0 auto}}
+</style>
+<section id="evaluation-2">
+  <div class="wrap">
+    <div class="eyebrow">Second evaluation · Week 10</div>
+    <h2>From feedback to cultural accessibility.</h2>
+    <div class="e2">
+      <div>
+        <p class="lead">In-class evaluation with classmates, then a post-prototype survey.</p>
+        <div class="sat rv" style="margin-top:18px"><div class="big">5/5</div><div>overall satisfaction<br><span class="note" style="margin:0">n = 3 responses</span></div></div>
+        <blockquote class="rv" style="border-left-color:var(--g6)">“It was easy to learn the game and showed the real board well.”<cite>Positive feedback</cite></blockquote>
+        <blockquote class="rv">“Some people may be unfamiliar with Chinese characters.”<cite>Remaining barrier</cite></blockquote>
+      </div>
+      <div class="photo rv zoom"><img class="zoom-me" src="assets/eval-session.webp" alt="Classmates trying the prototype during the Week 10 session"><div class="cap">Week 10 in-class evaluation.</div></div>
+    </div>
+    <div class="tilebox rv">
+      <div>
+        <button class="mtile" id="mtile" aria-label="Flip tile to see its English name"><div class="in">
+          <div class="f"><svg viewBox="0 0 100 130" width="110" height="140" aria-hidden="true"><g fill="none" stroke-width="7"><circle cx="25" cy="28" r="15" stroke="#2f6b45"/><circle cx="50" cy="65" r="15" stroke="#b0362b"/><circle cx="75" cy="102" r="15" stroke="#2f6b45"/></g><g fill="#2f6b45"><circle cx="25" cy="28" r="4"/><circle cx="75" cy="102" r="4"/></g><circle cx="50" cy="65" r="4" fill="#b0362b"/></svg></div>
+          <div class="b"><b>Three<br>Dots</b><span>Dot suit</span></div>
+        </div></button>
+        <div class="tap">↻ Click the tile</div>
+      </div>
+      <div>
+        <div class="eyebrow">Refinement · added after Week 10</div>
+        <h3 style="font-size:34px;margin:6px 0 10px">Interactive tile translation</h3>
+        <p>Click any tile to reveal its English name. Players still learn to recognize the real tiles, without the language barrier.</p>
+        <p class="note">Not yet formally evaluated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER -->
+<div class="chapter" id="ch-reflect"><div class="wrap"><span class="num">西</span><div><div class="k">CHAPTER 3 · REFLECTION</div><h2>What it means for the social setting</h2><p>Theory from the readings, what we learned, and whether it could reach critical mass.</p></div></div></div>
+
+<!-- THEORY -->
+<style>
+.theory{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;margin-top:16px}
+.tc{background:var(--paper);border-radius:var(--r);padding:18px 22px;border:1px solid var(--line);margin-bottom:14px;transition:transform .25s}
+.tc:hover{transform:translateX(6px)}
+.tc .t{font-size:14px;font-weight:700;color:#24563a}
+.tc .t span{font-weight:400;color:var(--muted)}
+.tc p{font-size:15.5px;margin-top:4px}
+.tc .ap{font-size:15px;color:var(--gold);font-weight:600;margin-top:4px}
+.tc.red{border-left:4px solid var(--red)}.tc.red .t{color:var(--red)}
+.rings{animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.theory{grid-template-columns:1fr}}
+</style>
+<section class="alt" id="theory">
+  <div class="wrap">
+    <div class="eyebrow">Designing for social participation</div>
+    <h2>Learning is a social process.</h2>
+    <div class="theory">
+      <div class="rv zoom"><img src="assets/lpp-rings.webp" alt="Concentric rings from periphery to centre: Observe, Ask questions, Help others, Play"></div>
+      <div>
+        <div class="tc rv"><div class="t">Legitimate Peripheral Participation <span>· Bryant, Forte &amp; Bruckman 2005</span></div><p>Newcomers grow through low-risk, peripheral participation.</p><div class="ap">→ watch · ask · help · play, at your own pace.</div></div>
+        <div class="tc rv"><div class="t">Computer-Supported Collaborative Learning <span>· Stahl et al. 2022</span></div><p>Knowledge is built through discussion and joint problem-solving.</p><div class="ap">→ spectator Q&amp;A turns confusion into shared learning.</div></div>
+        <div class="tc rv"><div class="t">Social Translucence <span>· Erickson &amp; Kellogg 2000</span></div><p>Making others' actions visible supports social processes.</p><div class="ap">→ spectators see all four hands, so questions have a shared reference.</div></div>
+        <div class="tc red rv"><div class="t">Continued participation <span>· Joyce &amp; Kraut 2006</span></div><p><span style="font-family:var(--serif);font-size:38px;color:var(--red)"><span data-count="44">0</span>% → <span data-count="56">0</span>%</span><br>Newcomers posted again more often when their first post got a reply.</p><div class="ap">→ replies matter; silence may push newcomers away.</div></div>
       </div>
     </div>
   </div>
@@ -640,25 +761,61 @@ addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 // design walkthrough
+const IC={
+ profile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+ class:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M2.5 20c1-3 3-4.5 5.5-4.5S12.5 17 13.5 20M12 16.2c1-.5 2.6-.7 4.5-.7 2.5 0 4.5 1.5 5.5 4.5"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>',
+ eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
+ seats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="8" height="8" rx="1.5"/><circle cx="12" cy="3.5" r="1.6"/><circle cx="12" cy="20.5" r="1.6"/><circle cx="3.5" cy="12" r="1.6"/><circle cx="20.5" cy="12" r="1.6"/></svg>',
+ flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>'
+};
 const W=[
- {t:'Your profile',img:'assets/d-profile.webp',alt:'Create Your Profile with a name field and emoji avatars',what:'Pick a name and an emoji avatar before you watch or play. It takes seconds.',why:'Joining feels lighter when you choose how others see you.'},
- {t:'Classroom code',img:'assets/d-classroom.webp',alt:'Join Your Classroom with the Classroom Teaching Game notice',what:'Join with your class code. Players are told spectators can see all four hands but can never play or interrupt.',why:'Learning among classmates feels safer than among strangers, and players know exactly what spectators can do.'},
- {t:'Four short lessons',quad:['assets/d-lesson1.webp','assets/d-lesson2.webp','assets/d-lesson3.webp','assets/d-lesson4.webp'],alt:'Four lessons: Three Suits; Draw, Discard, Win; Ding Que; the spectator view',what:'Three Suits; Draw, Discard, Win; Ding Que; and how the spectator view works. You can skip to the game anytime.',why:'59% of survey respondents wanted to preview explanations before joining in.'},
- {t:'Optional quick check',img:'assets/d-check.webp',alt:'Quick check: which hand follows four sets and a pair?',what:'One question: which hand follows four sets and a pair?',why:'A private way to test yourself. It is optional, so it never blocks watching.'},
- {t:'Watching a game',img:'assets/observe.webp',alt:'Spectator view of a live game',what:'Follow a player, see every hand, and click any move to ask about it.',why:'Watching becomes a real way to take part, not just waiting on the side.'},
- {t:'Table chat',img:'assets/discuss.webp',alt:'Table chat with one-tap replies',what:'One-tap replies like “Can You Explain?” and “Nice Move!”, plus a box for rule questions.',why:'48% worried about slowing the game down. Quick replies make speaking up cheap.'},
- {t:'Finding a table',img:'assets/matching.webp',alt:'Finding Your Table matching screen',what:'Waits for classmates; open seats fill with simulated players after a countdown.',why:'No one is left waiting alone for a full table.'},
- {t:'The lobby',img:'assets/lobby.webp',alt:'Lobby with a ready check and four-lesson basics',what:'A ready check for all four players, plus optional basics to review.',why:'Everyone starts together, and reviewing stays a choice.'}
+ {t:'Your profile',ic:'profile',demo:'profile',img:'assets/d-profile.webp',alt:'Create Your Profile with a name field and emoji avatars',what:'Pick a name and an emoji avatar before you watch or play. It takes seconds.',why:'Joining feels lighter when you choose how others see you.'},
+ {t:'Classroom code',ic:'class',img:'assets/d-classroom.webp',alt:'Join Your Classroom with the Classroom Teaching Game notice',what:'Join with your class code. Players are told spectators can see all four hands but can never play or interrupt.',why:'Learning among classmates feels safer than among strangers, and players know exactly what spectators can do.'},
+ {t:'Four short lessons',ic:'book',demo:'lessons',quad:['assets/d-lesson1.webp','assets/d-lesson2.webp','assets/d-lesson3.webp','assets/d-lesson4.webp'],alt:'Four lessons',what:'Three Suits; Draw, Discard, Win; Ding Que; and how the spectator view works. You can skip to the game anytime.',why:'59% of survey respondents wanted to preview explanations before joining in.'},
+ {t:'Optional quick check',ic:'check',img:'assets/d-check.webp',alt:'Quick check: which hand follows four sets and a pair?',what:'One question: which hand follows four sets and a pair?',why:'A private way to test yourself. It is optional, so it never blocks watching.'},
+ {t:'Watching a game',ic:'eye',img:'assets/observe.webp',alt:'Spectator view of a live game',what:'Follow a player, see every hand, and click any move to ask about it.',why:'Watching becomes a real way to take part, not just waiting on the side.'},
+ {t:'Table chat',ic:'chat',demo:'chat',img:'assets/discuss.webp',alt:'Table chat with one-tap replies',what:'One-tap replies like “Can You Explain?” and “Nice Move!”, plus a box for rule questions.',why:'48% worried about slowing the game down. Quick replies make speaking up cheap.'},
+ {t:'Finding a table',ic:'seats',img:'assets/matching.webp',alt:'Finding Your Table matching screen',what:'Waits for classmates; open seats fill with simulated players after a countdown.',why:'No one is left waiting alone for a full table.'},
+ {t:'The lobby',ic:'flag',demo:'lobby',img:'assets/lobby.webp',alt:'Lobby with a ready check and four-lesson basics',what:'A ready check for all four players, plus optional basics to review.',why:'Everyone starts together, and reviewing stays a choice.'}
 ];
+const DEMO={
+ profile:{html:`<div class="demo"><div class="lbl">Watch a Game</div><h4>Create Your Profile</h4><input id="dpName" maxlength="20" placeholder="Enter your name"><div class="av" id="dpAv">${['🙂','😎','😊','🤓','😄','😌','🐱','🐻'].map((e,i)=>`<button class="${i?'':'on'}" aria-label="Avatar ${i+1}">${e}</button>`).join('')}</div><div class="preview">Others will see you as: <b id="dpPrev">🙂 Guest</b></div><div class="demo-note">Interactive demo · nothing is saved</div></div>`,
+  init(){const n=document.getElementById('dpName'),av=document.getElementById('dpAv'),pv=document.getElementById('dpPrev');let e='🙂';const up=()=>pv.textContent=e+' '+(n.value.trim()||'Guest');n.addEventListener('input',up);av.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;av.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');e=b.textContent;up()})}},
+ lessons:{html:`<div class="demo"><div class="bars" id="dlBars"><i></i><i></i><i></i><i></i></div><div class="lsn"><div class="ltable" id="dlTable"></div><div><div class="lbl" id="dlNum"></div><h4 id="dlT"></h4><p id="dlP" style="color:#444"></p><div class="lnav"><button class="obtn" id="dlB">← Back</button><button class="gbtn" id="dlN">Next</button></div></div></div><div class="demo-note">Interactive demo of the four lessons</div></div>`,
+  init(){const L=[
+   ['Three Suits','Dots (筒), Bamboo (条), Characters (万): each numbered 1 to 9. Four copies of every tile.',[['筒'],['条'],['万',1]]],
+   ['Draw, Discard, Win','Take turns drawing one tile and discarding one. Win with four sets of three plus one pair.',[['摸'],['→','a'],['打'],['→','a'],['胡',1]]],
+   ['Ding Que: Drop One Suit','Each player picks one suit to eliminate. Those tiles must go before you can win.',[['筒'],['条'],['缺',1]]],
+   ['Your Special View','You can see all four hands. The players only see their own hand and the public tiles.',[['東'],['南'],['西'],['北',1]]]];
+   let i=0;const T=document.getElementById('dlTable'),B=document.getElementById('dlBars').children,num=document.getElementById('dlNum'),t=document.getElementById('dlT'),pp=document.getElementById('dlP'),nb=document.getElementById('dlN'),bb=document.getElementById('dlB');
+   const r=()=>{const l=L[i];num.textContent=(i+1)+' of 4';t.textContent=l[0];pp.textContent=l[1];T.innerHTML=l[2].map((x,k)=>x[1]==='a'?`<span class="arrow">→</span>`:`<span class="mt${x[1]?' red':''}" style="animation-delay:${k*.08}s">${x[0]}</span>`).join('');[...B].forEach((b,k)=>b.classList.toggle('on',k<=i));bb.disabled=i===0;bb.style.opacity=i?1:.4;nb.textContent=i===3?'Start over':'Next'};
+   nb.addEventListener('click',()=>{i=i===3?0:i+1;r()});bb.addEventListener('click',()=>{if(i){i--;r()}});r()}},
+ chat:{html:`<div class="demo"><h4 id="dcH">Table Chat (0)</h4><div class="chips2" id="dcC">${['Nice Move!','Good Game!','Can You Explain?','Thanks!',"Let's Play Again!"].map(x=>`<button>${x}</button>`).join('')}</div><div class="chatlog" id="dcL"><span class="empty">Tap a reply to send it.</span></div><div class="demo-note">Interactive demo · messages stay on this page</div></div>`,
+  init(){const c=document.getElementById('dcC'),l=document.getElementById('dcL'),h=document.getElementById('dcH');let n=0;c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!n)l.innerHTML='';n++;h.textContent=`Table Chat (${n})`;const m=document.createElement('div');m.className='msg';m.textContent='🙂 You: '+b.textContent;l.appendChild(m);l.scrollTop=l.scrollHeight})}},
+ lobby:{html:`<div class="demo"><div class="lbl">Classroom COGS123</div><h4>Your Table</h4><div class="seats" id="dsS"></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="obtn" id="dsR">I'm ready</button><button class="gbtn" id="dsGo" disabled>Start Playing</button><span id="dsM" style="font-size:13px;color:#666"></span></div><div class="demo-note">Interactive demo · other players are simulated</div></div>`,
+  init(){const P=[['🙂','You'],['😊','Esme'],['❤️','Xinyi'],['🐶','Xintong']],rd=[0,0,0,0],S=document.getElementById('dsS'),R=document.getElementById('dsR'),G=document.getElementById('dsGo'),M=document.getElementById('dsM');
+   const r=()=>{S.innerHTML=P.map((p,k)=>`<div class="seat${rd[k]?' ready':''}"><span class="e">${p[0]}</span>${p[1]}<br><span class="st">${rd[k]?'Ready':'Waiting'}</span></div>`).join('');const all=rd.every(Boolean);G.disabled=!all;M.textContent=all?'Everyone is ready.':rd.filter(Boolean).length+' of 4 ready'};
+   R.addEventListener('click',()=>{if(rd[0])return;rd[0]=1;R.disabled=true;R.style.opacity=.4;r();[1,2,3].forEach((k,j)=>setTimeout(()=>{rd[k]=1;r()},600*(j+1)))});
+   G.addEventListener('click',()=>{M.textContent='Dealing tiles…';G.disabled=true});r()}}
+};
 const wl=document.getElementById('wlist'),wi=document.getElementById('wimg'),wt=document.getElementById('wtxt'),wc=document.getElementById('wcnt');
-wl.innerHTML=W.map((w,i)=>`<button data-i="${i}"><span>${i+1}</span>${esc(w.t)}</button>`).join('');
-let wcur=0;
-const showW=i=>{wcur=(i+W.length)%W.length;const w=W[wcur];
+wl.innerHTML=W.map((w,i)=>`<button data-i="${i}"><span class="ico">${IC[w.ic]}</span><span class="nm">${esc(w.t)}</span></button>`).join('');
+let wcur=0,wmode='try';
+const realHTML=w=>w.quad?`<div class="quad">${w.quad.map((q,k)=>`<img class="zoom-me" src="${q}" alt="Lesson ${k+1} screenshot">`).join('')}</div>`:`<img class="zoom-me" src="${w.img}" alt="${esc(w.alt)}">`;
+const drawImg=()=>{const w=W[wcur],d=w.demo&&DEMO[w.demo],m=d?wmode:'real';
+  wi.innerHTML=(d?`<div class="wtabs"><button data-m="try" class="${m==='try'?'on':''}">Try it</button><button data-m="real" class="${m==='real'?'on':''}">Real screen</button></div>`:'')+(m==='try'?d.html:realHTML(w));
+  if(m==='try')d.init();
+  wi.classList.remove('fade');void wi.offsetWidth;wi.classList.add('fade')};
+wi.addEventListener('click',e=>{const b=e.target.closest('.wtabs button');if(b){wmode=b.dataset.m;drawImg()}});
+const showW=i=>{wcur=(i+W.length)%W.length;const w=W[wcur];wmode='try';
   wl.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===wcur));
-  wi.innerHTML=w.quad?`<div class="quad">${w.quad.map((q,k)=>`<img class="zoom-me" src="${q}" alt="Lesson ${k+1}">`).join('')}</div>`:`<img class="zoom-me" src="${w.img}" alt="${esc(w.alt)}">`;
+  drawImg();
   wt.innerHTML=`<h3>${esc(w.t)}</h3><div><div class="k">WHAT IT IS</div><p>${esc(w.what)}</p></div><div><div class="k">WHY WE DESIGNED IT</div><p>${esc(w.why)}</p></div>`;
   wc.textContent=(wcur+1)+' / '+W.length;
-  [wi,wt].forEach(el=>{el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade')});
+  wt.classList.remove('fade');void wt.offsetWidth;wt.classList.add('fade');
 };
 wl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showW(+b.dataset.i)});
 document.getElementById('wprev').addEventListener('click',()=>showW(wcur-1));
